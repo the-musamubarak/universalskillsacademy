@@ -1,0 +1,17 @@
+/** Civic Workshop design reminder: knowledge resources should feel like a well-used field library—warm, indexed, practical, and editorial. */
+import { ArrowRight, BookOpen, Download, FileText, Newspaper } from "lucide-react";
+import { motion } from "framer-motion";
+import { PageHero, PageLayout } from "@/components/SiteChrome";
+
+const books = [["2021", "The Art of Negotiation", "Master the techniques of successful negotiation in business and life."], ["2020", "Relationship Management", "Building and maintaining professional relationships for success."], ["2019", "Team Building Essentials", "Creating high-performing teams in organizations."]];
+const articles = [["Skills Development", "10 January 2026", "The Future of Skills Development in Nigeria"], ["Agriculture", "15 December 2025", "Agricultural Revolution: A Path to Prosperity"], ["Youth Development", "28 November 2025", "Youth Empowerment Through Vocational Training"], ["STEM", "20 October 2025", "STEM Education: Building Nigeria’s Tech Future"]];
+
+export default function Resources() {
+  return <PageLayout>
+    <PageHero eyebrow="KNOWLEDGE HUB" title={<>Resources<br />&amp; <em>publications.</em></>} copy="Access our collection of books, articles, and research papers on skills development." image="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=1800&q=90" variant="resources" />
+    <section className="inner-section section-shell publication-heading"><p className="section-tag">OUR PUBLICATIONS</p><h2>Books by<br /><em>our CEO.</em></h2></section>
+    <section className="section-shell book-grid">{books.map(([year, title, copy], index) => <motion.article className="book-card" key={title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .07 }}><div className="book-spine"><BookOpen size={28} /><span>{year}</span></div><div><p>BY MUSA ABDULAZIZ ADABA</p><h3>{title}</h3><span>{copy}</span></div><a href="mailto:universalskillsacademyng@gmail.com" aria-label={`Request ${title}`}><ArrowRight size={18} /></a></motion.article>)}</section>
+    <section className="article-section"><div className="section-shell"><div className="article-heading"><div><p className="section-tag section-tag--light">LATEST INSIGHTS</p><h2>Articles<br />&amp; <em>blog.</em></h2></div><a className="underlined-link underlined-link--light" href="mailto:universalskillsacademyng@gmail.com">View all articles <ArrowRight size={16} /></a></div><div className="article-grid">{articles.map(([category, date, title], index) => <motion.article key={title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 }}><span>{String(index + 1).padStart(2, "0")}</span><p>{category} <i /> {date}</p><h3>{title}</h3><Newspaper size={18} /></motion.article>)}</div></div></section>
+    <section className="section-shell research-callout"><div><FileText size={31} /><p className="section-tag">RESEARCH PAPERS &amp; REPORTS</p><h2>Work built to be<br /><em>shared.</em></h2><p className="lead-copy">Access research papers, annual reports, and policy documents on skills development and industrialization in Nigeria.</p></div><a className="button button--green" href="mailto:universalskillsacademyng@gmail.com?subject=Resource%20request">Request resources <Download size={18} /></a></section>
+  </PageLayout>;
+}
