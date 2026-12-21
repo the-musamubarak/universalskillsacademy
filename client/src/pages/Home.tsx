@@ -82,7 +82,7 @@ function Monogram({ small = false }: { small?: boolean }) {
   return (
     <div className={`brand-mark ${small ? "brand-mark--small" : ""}`} aria-hidden="true">
       <span className="brand-mark-grid" />
-      <img src="/assets/usa-mark.png" alt="" />
+      <img src="/assets/usa-mark.webp" alt="" />
       <span className="brand-mark-letters">USA</span>
     </div>
   );
@@ -277,7 +277,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0, rotate: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
               >
-                <img src="/assets/usa-mission-collage.jpg" alt="Practical learning tools arranged on a workshop table" />
+                <img loading="lazy" src="/assets/usa-mission-collage.webp" alt="Practical learning tools arranged on a workshop table" />
                 <div className="image-caption">A skill is a starting point.</div>
                 <div className="image-index">A / 01</div>
               </motion.div>

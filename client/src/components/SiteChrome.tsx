@@ -19,7 +19,7 @@ function Mark({ small = true }: { small?: boolean }) {
   return (
     <span className={`brand-mark ${small ? "brand-mark--small" : ""}`} aria-hidden="true">
       <span className="brand-mark-grid" />
-      <img src="/assets/usa-mark.png" alt="" />
+      <img src="/assets/usa-mark.webp" alt="" />
       <span className="brand-mark-letters">USA</span>
     </span>
   );
